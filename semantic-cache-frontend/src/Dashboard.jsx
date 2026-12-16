@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import { apiRequest } from "./api.js";
 
 function Dashboard() {
     const [stats, setStats] = useState(null);
@@ -7,10 +8,9 @@ function Dashboard() {
 
     async function fetchStats() {
         try {
-            const response = await fetch("/api/stats");
-            const data = await response.json();
+            const data = await apiRequest("/api/stats");
 
-            if (!response.ok || !data.success) {
+            if (!data.success) {
                 throw new Error("Unable to load analytics");
             }
 

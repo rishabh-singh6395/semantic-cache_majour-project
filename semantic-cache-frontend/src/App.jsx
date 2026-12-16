@@ -1,6 +1,8 @@
+
 import Dashboard from "./Dashboard.jsx";
 import { useState } from "react";
 import ReactMarkdown from "react-markdown";
+import { apiRequest } from "./api.js";
 import "./App.css";
 
 function App() {
@@ -30,7 +32,7 @@ function App() {
         setLoading(true);
 
         try {
-            const response = await fetch("/api/ask", {
+            const data = await apiRequest("/api/ask", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -40,12 +42,8 @@ function App() {
                 })
             });
 
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(
-                    data.message || "Something went wrong."
-                );
+            if (typeof data.answer !== "string" || !data.answer.trim()) {
+                throw new Error("The API response is missing an answer.");
             }
 
             setMessages((previous) => [
@@ -68,6 +66,7 @@ function App() {
     return (
         <div className="app">
             <div className="app-frame">
+
                 <header className="header">
                     <div className="brand">
                         <div className="brand-icon">S</div>
@@ -103,9 +102,14 @@ function App() {
                     <Dashboard />
                 ) : (
                     <main className="main">
+
                         <section className="welcome">
-                            <span className="eyebrow">Your AI, with a memory</span>
+                            <span className="eyebrow">
+                                Your AI, with a memory
+                            </span>
+
                             <h2>Ask anything technical.</h2>
+
                             <p>
                                 Get AI-powered answers with semantic caching
                                 to make repeated questions faster.
@@ -113,13 +117,12 @@ function App() {
                         </section>
 
                         <section className="chat">
+
                             {messages.length === 0 && (
                                 <div className="empty-state">
                                     <div className="empty-icon">✦</div>
                                     <h3>What would you like to learn?</h3>
-                                    <p>
-                                        Ask a question to get started.
-                                    </p>
+                                    <p>Ask a question to get started.</p>
                                 </div>
                             )}
 
@@ -176,9 +179,13 @@ function App() {
                                     {error}
                                 </div>
                             )}
+
                         </section>
 
-                        <form className="input-area" onSubmit={handleSubmit}>
+                        <form
+                            className="input-area"
+                            onSubmit={handleSubmit}
+                        >
                             <input
                                 type="text"
                                 placeholder="Ask your technical question..."
@@ -200,8 +207,10 @@ function App() {
                         <p className="footer-note">
                             Powered by MPNet · Redis · Groq
                         </p>
+
                     </main>
                 )}
+
             </div>
         </div>
     );
