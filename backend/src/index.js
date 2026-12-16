@@ -1,5 +1,6 @@
+import { pipeline, env } from "@huggingface/transformers";
 
-import { pipeline } from "@huggingface/transformers";
+env.cacheDir = "/tmp/huggingface-cache";
 
 const extractor = await pipeline(
     "feature-extraction",
