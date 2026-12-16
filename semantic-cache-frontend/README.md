@@ -4,9 +4,9 @@
 
 The Vite frontend does not host the Express API. Deploy `backend` as a
 separate Node.js service, then set `VITE_API_URL` in the Vercel project's
-Environment Variables to the backend's public origin, without a trailing
-slash or `/api` (for example, `https://your-backend.example.com`). Redeploy
-the frontend after setting the variable.
+Environment Variables to the backend's public URL (for example,
+`https://your-backend.example.com`). The frontend accepts the origin or that
+URL with a trailing `/api`. Redeploy the frontend after setting the variable.
 
 Configure the backend service with its Redis and Groq environment variables.
 The frontend sends API requests to `/api/ask` and `/api/stats` on that origin.

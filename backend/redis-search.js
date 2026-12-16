@@ -70,7 +70,7 @@ async function findSimilarQuestion(queryBuffer) {
 
 
 
-const SIMILARITY_THRESHOLD = 0.85;
+const SIMILARITY_THRESHOLD = 0.7;
 
 
 
